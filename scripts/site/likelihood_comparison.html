@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who Is Playing? A Generator as Identifier</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -48,12 +53,24 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding-block: 2rem 4rem; padding-inline: 16px; }
-  header { max-width: 66ch; }
+  .poster-head { padding: 1rem 0 1.25rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
+  .poster-meta, .poster-credits { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .45rem 1.5rem; }
+  .poster-meta { color: var(--ink-dim); font-size: .9rem; }
+  .poster-meta a, .lede a { color: inherit; text-underline-offset: .18em; }
+  .poster-head h1 { margin: 1.2rem 0 .95rem; font-size: clamp(2.05rem, 4.4vw, 3.4rem); }
+  .poster-head h1 strong { font-weight: 600; }
+  .byline { margin: 0; font-weight: 600; }
+  .byline span, .poster-meta time { white-space: nowrap; }
+  .affiliation { margin: .1rem 0 0; font-size: .92rem; color: var(--ink-dim); }
+  .poster-download { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .35rem .85rem;
+    color: var(--ink); text-decoration: none; border: 1px solid var(--ink-dim); border-radius: .3rem; font-weight: 600; }
+  .poster-download:hover { background: var(--bg-raised); text-decoration: underline; text-underline-offset: .18em; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 4.5vw, 2.8rem);
        line-height: 1.12; margin: 0 0 .6rem; text-wrap: balance; }
   h2 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin: 2.4rem 0 .6rem; text-wrap: balance; }
   p { margin: 0 0 .9rem; }
-  .lede { font-size: 1.05rem; color: var(--ink); }
+  .lede { max-width: 80ch; font-size: 1.05rem; color: var(--ink); }
   .eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
   .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .9rem; color: var(--ink-dim); margin: .4rem 0 0; }
   .legend span::before { content: ""; display: inline-block; width: 22px; height: 3px; border-radius: 2px; margin-right: .5rem; vertical-align: middle; }
@@ -130,6 +147,10 @@
   .notes code { font-family: var(--mono); font-size: .85em; }
   .status:empty { display: none; }
   .status { font-size: .82rem; color: var(--ink-dim); margin-top: .5rem; }
+  @media (max-width: 520px) {
+    .poster-head h1 { font-size: clamp(1.7rem, 7.5vw, 2.05rem); }
+    .poster-head h1 strong { display: block; }
+  }
   @media (max-width: 640px) {
     .clips { grid-template-columns: 1fr; }
     .roll-row { grid-template-columns: 1fr; }
@@ -138,21 +159,24 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 
-<div class="wrap">
-  <header>
-    <div class="eyebrow">Jazz pianist style · PiJAMA-12 held-out recordings</div>
-    <h1>Who Is Playing? A Generator as Identifier</h1>
-    <p class="lede">
-      The paper's companion page asks its pianist <em>classifier</em> where in a
-      performance it is most and least sure of the pianist. This page asks the
-      paper's conditioned <em>generator</em> the same question: at each moment,
-      how much better does the true pianist's label predict the notes than the
-      strongest rival label? Both curves use the same 1024-token windows, the same
-      within-track z-score and the same smoothing, so they can be laid on top of
-      each other. Pick a pianist and a recording, then listen to the four
-      passages each method singles out.
-    </p>
+</head>
+<body>
+<main class="wrap">
+  <header class="poster-head">
+    <div class="poster-meta">
+      <a href="https://www.qmul.ac.uk/dmrn/dmrn21/">DMRN+21 · Digital Music Research Network 2026</a>
+      <span>King’s College London · <time datetime="2026-12-11">11 December 2026</time></span>
+    </div>
+    <h1><strong>Who Is Playing?</strong> A Generator as Identifier</h1>
+    <div class="poster-credits">
+      <div>
+        <p class="byline"><span>Sungkyun Chang</span>, <span>Simon Dixon</span> and <span>Emmanouil Benetos</span></p>
+        <p class="affiliation">Centre for Digital Music, Queen Mary University of London</p>
+      </div>
+      <a class="poster-download" href="https://mimbres.github.io/jazz-pianist-style/who_is_playing_poster_chang2026_a1_landscape.pdf" download><span aria-hidden="true">↓</span> Download poster (PDF)</a>
+    </div>
   </header>
+  <p class="lede">We use the generator trained by <a href="https://arxiv.org/abs/2610.02918">Edwards, Maezawa and Dixon</a> to identify performers on held-out PiJAMA-12 recordings. We score each performance under all 12 pianist labels and choose the label with the highest likelihood. Select a recording to hear which passages the generator and the classifier find most and least characteristic.</p>
 
   <h2>Who played it: accuracy on the held-out test set</h2>
   <p>Before asking <em>where</em> the style is, both methods are asked <em>who</em> is playing. Same 80 test
@@ -234,7 +258,7 @@
       dashed lines. <span id="boundary-note"></span></p>
     <p class="hint" id="provenance"></p>
   </section>
-</div>
+</main>
 
 <script type="application/json" id="payload">__DATA__</script>
 <script type="application/json" id="accuracy">__ACC__</script>
@@ -727,3 +751,5 @@
   (function frame() { if (voice.playing) drawAll(); requestAnimationFrame(frame); })();
 })();
 </script>
+</body>
+</html>
